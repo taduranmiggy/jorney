@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink:       #e8a0b4;
+      --pink-light: #f2c4d3;
+      --pink-soft:  #f9dfe8;
+      --pink-deep:  #c46b84;
+      --pink-dark:  #8c3a54;
+      --pink-glow:  rgba(232,160,180,.15);
+      --bg:         #0a0608;
+      --text:       #f2e4ea;
+      --text-dim:   rgba(242,228,234,.5);
+    }
+
+    html { scroll-behavior: smooth; overflow: hidden; }
+    html.started { overflow-y: auto; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(232,160,180,.2); border-radius: 2px; }
+
+    /* ══════════════════════════════
+       LANDING PAGE
+    ══════════════════════════════ */
+    #landing {
+      position: fixed; inset: 0;
+      z-index: 1000;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: opacity 1.8s ease, visibility 1.8s ease;
+      overflow: hidden;
+    }
+    #landing.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    #landing::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,160,180,.08) 0%, transparent 70%);
+      animation: landing-orb 6s ease-in-out infinite;
+    }
+
+    #landing h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 400;
+      letter-spacing: .06em;
+      color: var(--pink-light);
+      opacity: 0;
+      animation: fadeUp 2s ease forwards .3s;
+      text-shadow: 0 0 60px rgba(232,160,180,.2);
+    }
+    #landing .landing-desc {
+      margin-top: 1.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(.8rem, 1.8vw, .95rem);
+      font-weight: 300;
+      color: rgba(232,160,180,.35);
+      max-width: 480px;
+      line-height: 1.8;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 2s ease forwards .8s;
+    }
+    #landing .subtitle {
+      margin-top: 1.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: pulse-glow 2.4s ease-in-out infinite, fadeUp 2s ease forwards 1.6s;
+      color: var(--pink-deep);
+    }
+
+    .heart-particle {
+      position: absolute;
+      color: rgba(232,160,180,.12);
+      animation: float-heart linear infinite;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════
+       SECTIONS
+    ══════════════════════════════ */
+    .story-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 8rem 2rem;
+      overflow: hidden;
+    }
+
+    .section-content {
+      position: relative; z-index: 2;
+      max-width: 700px;
+      text-align: center;
+    }
+
+    .section-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 3rem);
+      font-weight: 400;
+      margin-bottom: 1.8rem;
+      line-height: 1.3;
+      color: var(--pink-light);
+      text-shadow: 0 0 40px rgba(232,160,180,.15);
+    }
+
+    .section-content p {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(.85rem, 1.5vw, 1rem);
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--text-dim);
+      margin-bottom: 1.4rem;
+    }
+    .section-content p em { color: var(--pink); font-style: italic; }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0; transform: translateY(50px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-children > * {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .reveal-children.visible > *:nth-child(1)  { transition-delay: .1s;  opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(2)  { transition-delay: .3s;  opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(3)  { transition-delay: .55s; opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(4)  { transition-delay: .8s;  opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(5)  { transition-delay: 1.05s; opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(6)  { transition-delay: 1.3s; opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(7)  { transition-delay: 1.55s; opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(8)  { transition-delay: 1.8s; opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(9)  { transition-delay: 2.05s; opacity: 1; transform: translateY(0); }
+    .reveal-children.visible > *:nth-child(10) { transition-delay: 2.3s; opacity: 1; transform: translateY(0); }
+
+    /* Section Backgrounds */
+    .section--beginning  { background: linear-gradient(180deg, #0a0608, #120a10); }
+    .section--golden     { background: linear-gradient(180deg, #120a10, #150d12); }
+    .section--flowers    { background: linear-gradient(180deg, #150d12, #140c11); }
+    .section--adventures { background: linear-gradient(180deg, #140c11, #100810); }
+    .section--changes    { background: linear-gradient(180deg, #100810, #0d060c); }
+    .section--missed     { background: linear-gradient(180deg, #0d060c, #0a050a); }
+    .section--hurting    { background: linear-gradient(180deg, #0a050a, #070407); }
+    .section--silence    { background: linear-gradient(180deg, #070407, #050305); }
+    .section--final      { background: #050305; }
+    .section--ending     { background: #050305; }
+
+    .section-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--pink-glow) 0%, transparent 70%);
+      pointer-events: none; z-index: 0; opacity: .6;
+    }
+
+    /* ── Photos ── */
+    .photo-frame {
+      position: relative;
+      display: inline-block;
+      margin: 2rem auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 80px rgba(232,160,180,.06);
+      transition: transform .6s ease, box-shadow .6s ease;
+    }
+    .photo-frame:hover {
+      transform: scale(1.02) rotate(-.5deg);
+      box-shadow: 0 25px 70px rgba(0,0,0,.6), 0 0 100px rgba(232,160,180,.12);
+    }
+    .photo-frame img {
+      display: block;
+      width: clamp(240px, 45vw, 380px);
+      height: auto;
+      object-fit: cover;
+    }
+    .photo-frame .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: .8rem 1rem;
+      background: linear-gradient(transparent, rgba(10,6,8,.88));
+      font-family: 'Inter', sans-serif;
+      font-size: .68rem;
+      font-weight: 300;
+      color: var(--pink-light);
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .photo-duo {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    .photo-duo .photo-frame img {
+      width: clamp(160px, 30vw, 260px);
+      height: clamp(200px, 35vw, 320px);
+      object-fit: cover;
+    }
+
+    .photo-frame.memory img {
+      filter: blur(3px) brightness(.6) saturate(.7);
+      transition: filter .8s ease;
+    }
+    .photo-frame.memory:hover img {
+      filter: blur(0) brightness(.8) saturate(1);
+    }
+
+    /* ── Chat Bubbles ── */
+    .chat-container {
+      display: flex; flex-direction: column;
+      gap: .6rem;
+      margin: 2.5rem auto;
+      width: 100%; max-width: 400px;
+    }
+    .chat-bubble {
+      padding: .7rem 1.1rem;
+      border-radius: 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: .85rem;
+      font-weight: 300;
+      line-height: 1.5;
+      max-width: 78%;
+    }
+    .chat-bubble.sent {
+      align-self: flex-end;
+      background: var(--pink-dark);
+      color: var(--pink-soft);
+      border-bottom-right-radius: 4px;
+    }
+    .chat-bubble.received {
+      align-self: flex-start;
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.55);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-bubble .time {
+      display: block;
+      font-size: .6rem;
+      color: rgba(255,255,255,.2);
+      margin-top: .25rem;
+    }
+
+    /* ── Clickable Moments ── */
+    .clickable-moment {
+      cursor: pointer;
+      display: inline;
+      border-bottom: 1px dashed var(--pink-deep);
+      color: var(--pink);
+      transition: color .4s ease, border-color .4s ease;
+    }
+    .clickable-moment:hover {
+      color: var(--pink-light);
+      border-color: var(--pink-light);
+    }
+
+    .hidden-message {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(.92);
+      background: rgba(10,6,8,.95);
+      border: 1px solid rgba(232,160,180,.12);
+      backdrop-filter: blur(24px);
+      padding: 3rem 3.5rem;
+      border-radius: 16px;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--pink-light);
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .8s ease, transform .8s ease;
+      text-align: center;
+      max-width: 88vw;
+      box-shadow: 0 0 80px rgba(232,160,180,.08);
+    }
+    .hidden-message.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+    .hidden-message .close-hint {
+      display: block;
+      font-size: .6rem;
+      font-style: normal;
+      color: rgba(232,160,180,.25);
+      margin-top: 1.4rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    /* ── Memory Fragments ── */
+    .memory-fragment {
+      position: absolute;
+      font-family: 'Inter', sans-serif;
+      font-size: .68rem;
+      font-weight: 300;
+      color: rgba(232,160,180,.07);
+      pointer-events: none;
+      animation: float-memory 14s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    /* ── Divider ── */
+    .section-divider {
+      width: 1px; height: 100px;
+      background: linear-gradient(180deg, transparent, rgba(232,160,180,.12), transparent);
+      margin: 0 auto;
+    }
+
+    /* Petals */
+    .petal {
+      position: absolute;
+      width: 8px; height: 12px;
+      background: rgba(232,160,180,.08);
+      border-radius: 50% 0 50% 50%;
+      animation: fall-petal linear infinite;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════
+       FINAL SECTION
+    ══════════════════════════════ */
+    .final-text {
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      font-weight: 300;
+      line-height: 2.2;
+      text-align: center;
+    }
+    .final-text .line {
+      display: block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1.6s ease, transform 1.6s ease;
+      color: var(--pink-light);
+    }
+    .final-text.visible .line:nth-child(1) { transition-delay: .5s; opacity: 1; transform: translateY(0); }
+    .final-text.visible .line:nth-child(2) { transition-delay: 2.2s; opacity: 1; transform: translateY(0); }
+    .final-text.visible .line:nth-child(3) { transition-delay: 3.8s; opacity: 1; transform: translateY(0); }
+
+    .choice-btn {
+      display: inline-block;
+      margin-top: 3rem;
+      padding: 1rem 3rem;
+      border: 1px solid rgba(232,160,180,.3);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--pink-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      letter-spacing: .08em;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all .6s ease;
+    }
+    .choice-btn.visible { opacity: 1; transform: translateY(0); }
+    .choice-btn:hover {
+      background: rgba(232,160,180,.08);
+      border-color: var(--pink);
+      box-shadow: 0 0 40px rgba(232,160,180,.1);
+    }
+
+    /* ── Ending Overlay ── */
+    #ending-overlay {
+      position: fixed; inset: 0;
+      z-index: 900;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 2.5s ease;
+    }
+    #ending-overlay.show { opacity: 1; pointer-events: auto; }
+
+    #ending-overlay.hopeful {
+      background: radial-gradient(ellipse at center, #1a0e14 0%, #0a0608 70%);
+    }
+    #ending-overlay.hopeful .ending-text { color: var(--pink-light); }
+
+    #ending-overlay.farewell { background: #040204; }
+    #ending-overlay.farewell .ending-text { color: rgba(232,160,180,.35); }
+
+    .ending-text {
+      font-size: clamp(1.1rem, 3vw, 1.8rem);
+      font-weight: 300;
+      line-height: 2.4;
+      text-align: center;
+      max-width: 600px;
+    }
+    .ending-text .eline {
+      display: block;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: endingLineIn 1.6s ease forwards;
+    }
+    .ending-text .eline:nth-child(1) { animation-delay: .8s; }
+    .ending-text .eline:nth-child(2) { animation-delay: 2.4s; }
+    .ending-text .eline:nth-child(3) { animation-delay: 4s; }
+
+    .ending-glow {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,160,180,.1), transparent 70%);
+      animation: pulse-soft 5s ease-in-out infinite;
+    }
+
+    .ending-photo {
+      margin-top: 2rem;
+      width: clamp(200px, 35vw, 300px);
+      border-radius: 14px;
+      opacity: 0;
+      animation: fadeUp 2s ease forwards 5s;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 60px rgba(232,160,180,.08);
+    }
+
+    .restart-btn {
+      margin-top: 2.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(232,160,180,.18);
+      background: none; border: none;
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeUp 1.5s ease forwards 6s;
+      transition: color .4s;
+    }
+    .restart-btn:hover { color: rgba(232,160,180,.45); }
+
+    /* ── Music Toggle ── */
+    #music-toggle {
+      position: fixed;
+      bottom: 1.5rem; right: 1.5rem;
+      z-index: 800;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,160,180,.15);
+      background: rgba(10,6,8,.7);
+      backdrop-filter: blur(10px);
+      color: var(--pink);
+      cursor: pointer;
+      display: none;
+      align-items: center; justify-content: center;
+      transition: border-color .3s, color .3s;
+    }
+    #music-toggle.active { display: flex; }
+    #music-toggle:hover { border-color: var(--pink); color: var(--pink-light); }
+    #music-toggle .bar {
+      display: inline-block;
+      width: 2px; margin: 0 1.5px;
+      background: currentColor;
+      border-radius: 1px;
+      animation: eq-bar .5s ease-in-out infinite alternate;
+    }
+    #music-toggle .bar:nth-child(1) { height: 8px;  animation-delay: 0s; }
+    #music-toggle .bar:nth-child(2) { height: 14px; animation-delay: .12s; }
+    #music-toggle .bar:nth-child(3) { height: 10px; animation-delay: .24s; }
+    #music-toggle .bar:nth-child(4) { height: 6px;  animation-delay: .36s; }
+    #music-toggle.paused .bar { animation: none; height: 2px; }
+
+    #song-info {
+      position: fixed;
+      bottom: 1.5rem; right: 4.5rem;
+      z-index: 800;
+      font-family: 'Inter', sans-serif;
+      font-size: .58rem;
+      letter-spacing: .1em;
+      color: rgba(232,160,180,.3);
+      display: none;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards .5s;
+    }
+    #song-info.active { display: flex; }
+
+    /* ── Progress ── */
+    #progress {
+      position: fixed; top: 0; left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink-deep), var(--pink-light));
+      z-index: 600; width: 0;
+      transition: width .15s linear;
+      box-shadow: 0 0 10px rgba(232,160,180,.3);
+    }
+
+    /* ══════════════════════════════
+       KEYFRAMES
+    ══════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: .3; }
+      50%      { opacity: .8; }
+    }
+    @keyframes landing-orb {
+      0%, 100% { transform: scale(1); opacity: .5; }
+      50%      { transform: scale(1.2); opacity: .8; }
+    }
+    @keyframes float-heart {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: .6; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+    @keyframes float-memory {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50%      { transform: translateY(-18px) rotate(1deg); }
+    }
+    @keyframes fall-petal {
+      0%   { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+      15%  { opacity: .6; }
+      85%  { opacity: .4; }
+      100% { transform: translateY(110vh) rotate(360deg) translateX(80px); opacity: 0; }
+    }
+    @keyframes endingLineIn { to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); opacity: .4; }
+      50%      { transform: scale(1.15); opacity: .7; }
+    }
+    @keyframes eq-bar { to { height: 16px; } }
+
+    /* ── Hidden Heart Button ── */
+    #secret-heart {
+      position: fixed;
+      bottom: 4.5rem; right: 1.5rem;
+      z-index: 800;
+      width: 36px; height: 36px;
+      display: none;
+      align-items: center; justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(232,160,180,.06);
+      font-size: 1.1rem;
+      transition: color 1.2s ease, transform .4s ease, text-shadow 1.2s ease;
+      animation: secret-pulse 6s ease-in-out infinite;
+    }
+    #secret-heart.active { display: flex; }
+    #secret-heart.active::after {
+      content: '';
+      position: absolute;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,160,180,.08) 0%, transparent 70%);
+      animation: secret-glow 4s ease-in-out infinite;
+    }
+    @keyframes secret-glow {
+      0%, 100% { transform: scale(.8); opacity: 0; }
+      50%      { transform: scale(1.8); opacity: 1; }
+    }
+    #secret-heart:hover {
+      color: rgba(232,160,180,.35);
+      transform: scale(1.2);
+      text-shadow: 0 0 20px rgba(232,160,180,.2);
+    }
+    @keyframes secret-pulse {
+      0%, 100% { opacity: .3; }
+      50%      { opacity: .7; }
+    }
+
+    /* ── Love Letter Overlay ── */
+    #love-letter-overlay {
+      position: fixed; inset: 0;
+      z-index: 950;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      background: rgba(5,3,5,.97);
+      backdrop-filter: blur(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease;
+      overflow-y: auto;
+      padding: 5rem 2rem 4rem;
+    }
+    #love-letter-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .letter-container {
+      max-width: 620px;
+      width: 100%;
+    }
+    .letter-header {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--pink-light);
+      margin-bottom: 2.5rem;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: letterIn 1.5s ease forwards .5s;
+    }
+    .letter-body p {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(.82rem, 1.4vw, .92rem);
+      font-weight: 300;
+      line-height: 2;
+      color: rgba(232,160,180,.45);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    #love-letter-overlay.show .letter-body p:nth-child(1)  { animation: letterIn 1.2s ease forwards .8s; }
+    #love-letter-overlay.show .letter-body p:nth-child(2)  { animation: letterIn 1.2s ease forwards 1.2s; }
+    #love-letter-overlay.show .letter-body p:nth-child(3)  { animation: letterIn 1.2s ease forwards 1.6s; }
+    #love-letter-overlay.show .letter-body p:nth-child(4)  { animation: letterIn 1.2s ease forwards 2s; }
+    #love-letter-overlay.show .letter-body p:nth-child(5)  { animation: letterIn 1.2s ease forwards 2.4s; }
+    #love-letter-overlay.show .letter-body p:nth-child(6)  { animation: letterIn 1.2s ease forwards 2.8s; }
+    #love-letter-overlay.show .letter-body p:nth-child(7)  { animation: letterIn 1.2s ease forwards 3.2s; }
+    #love-letter-overlay.show .letter-body p:nth-child(8)  { animation: letterIn 1.2s ease forwards 3.6s; }
+    #love-letter-overlay.show .letter-body p:nth-child(9)  { animation: letterIn 1.2s ease forwards 4s; }
+    #love-letter-overlay.show .letter-body p:nth-child(10) { animation: letterIn 1.2s ease forwards 4.4s; }
+    @keyframes letterIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .letter-close {
+      margin-top: 3rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(232,160,180,.18);
+      background: none; border: none;
+      cursor: pointer;
+      opacity: 0;
+      animation: letterIn 1s ease forwards 5s;
+      transition: color .4s;
+      text-align: center;
+      display: block;
+      width: 100%;
+    }
+    .letter-close:hover { color: rgba(232,160,180,.4); }
+
+    /* ── Ending Audio Play Button ── */
+    .ending-play-btn {
+      margin-top: 1.5rem;
+      padding: .7rem 2rem;
+      border: 1px solid rgba(232,160,180,.2);
+      border-radius: 50px;
+      background: transparent;
+      color: var(--pink);
+      font-family: 'Inter', sans-serif;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      cursor: pointer;
+      opacity: 0;
+      animation: fadeUp 1.5s ease forwards 5.5s;
+      transition: all .5s ease;
+    }
+    .ending-play-btn:hover {
+      background: rgba(232,160,180,.08);
+      border-color: var(--pink-light);
+      box-shadow: 0 0 30px rgba(232,160,180,.08);
+    }
+    .ending-play-btn.playing {
+      border-color: var(--pink);
+      color: var(--pink-light);
+    }
+
+    @media (max-width: 600px) {
+      .story-section { padding: 5rem 1.3rem; }
+      .chat-container { max-width: 92%; }
+      .hidden-message { padding: 2rem 1.5rem; }
+      .photo-duo { gap: .8rem; }
+      .photo-duo .photo-frame img { width: clamp(130px, 42vw, 200px); height: clamp(170px, 50vw, 260px); }
+      #love-letter-overlay { padding: 3rem 1.4rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="progress"></div>
+
+  <!-- ═══ LANDING ═══ -->
+  <div id="landing">
+    <h1>Our Story</h1>
+    <p class="landing-desc">I don't know where we went wrong… but I still want to understand us.</p>
+    <p class="subtitle">press start if you're still willing to walk through this with me</p>
+  </div>
+
+  <!-- Music UI -->
+  <div id="song-info"><span>fallingforyou &mdash; The 1975</span></div>
+  <button id="music-toggle" aria-label="Toggle music">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+
+  <!-- Hidden message overlay -->
+  <div id="hidden-msg" class="hidden-message">
+    <span id="hidden-msg-text"></span>
+    <span class="close-hint">tap anywhere to close</span>
+  </div>
+
+  <!-- Ending overlay -->
+  <div id="ending-overlay">
+    <div class="ending-glow"></div>
+    <div class="ending-text" id="ending-text"></div>
+    <img id="ending-photo" class="ending-photo" src="" alt="" style="display:none;" />
+    <button class="restart-btn" id="restart-btn">from the beginning</button>
+  </div>
+
+  <!-- Audio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="The 1975 - fallingforyou.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="ending-audio" preload="auto">
+    <source src="l,y.mp4" type="audio/mp4" />
+  </audio>
+
+  <!-- Secret Heart Button -->
+  <button id="secret-heart" aria-label="Secret">♥</button>
+
+  <!-- Love Letter Overlay -->
+  <div id="love-letter-overlay">
+    <div class="letter-container">
+      <div class="letter-header">A letter I should've written sooner</div>
+      <div class="letter-body">
+        <p>I don't really know the perfect way to start this, but I just want to be honest with you in a way I probably should've been more consistent about from the beginning.</p>
+        <p>I know I've made things confusing for you. I know there were moments where my actions didn't match what I said, and I understand why that slowly changed how you see me and how you feel about what I call love. I don't want to argue with your feelings or try to correct your perspective, because I understand that what you felt from me is your reality, and that matters more than anything I intended.</p>
+        <p>I realize now that consistency is something I lacked. Not because I didn't care, but because I didn't show up in the moments that actually mattered to you in the way you needed me to. And I get why that hurts. I get why it made everything feel uncertain, like you had to question whether I was really there or just appearing when it was convenient or when things were already falling apart.</p>
+        <p>I also understand why you feel exhausted. It's not just about one situation or one conversation—it's about everything that kept repeating. The waiting, the misunderstanding, the moments where you probably felt like you had to reach out more than you should've, just to feel seen or heard. I can see now how heavy that must've been for you.</p>
+        <p>I'm not writing this to convince you of anything or to ask you to ignore how you feel. I'm not asking you to go back to how things were or to pretend the hurt didn't happen. I'm not ignoring it anymore.</p>
+        <p>If there's anything I wish I could undo, it's not just the mistakes themselves, but the way they made you feel like you were alone in moments where you shouldn't have been. That's something I take responsibility for, even if it's not something I can fix instantly with words.</p>
+        <p>I still care about you, and that hasn't changed. But I also understand that care alone isn't enough if it doesn't translate into something you can actually feel and rely on. I understand why you might not trust my words right now, and I'm not going to force you to.</p>
+        <p>I guess all I really want is for you to know that I'm aware now in a way I wasn't before. And even if things don't immediately change or even if things don't go back to how they were, I won't ignore what I've learned from this.</p>
+        <p>You don't have to respond to this. I just wanted to leave it here, honestly, without pressure—just as something real I should've said properly a long time ago.</p>
+      </div>
+      <button class="letter-close" id="letter-close">close this letter</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       STORY SECTIONS
+  ════════════════════════════════════════════ -->
+
+  <!-- 1 ─ The Beginning -->
+  <section class="story-section section--beginning" id="sec-beginning">
+    <div class="section-glow" style="top:-20%;left:-15%;"></div>
+    <div class="memory-fragment" style="top:12%;left:6%;animation-delay:-2s;">first glance</div>
+    <div class="memory-fragment" style="top:75%;right:8%;animation-delay:-5s;">butterflies</div>
+    <div class="memory-fragment" style="top:35%;left:80%;animation-delay:-9s;">everything felt right</div>
+
+    <div class="section-content reveal-children">
+      <h2>The Beginning</h2>
+      <p>
+        This was the part where everything felt <em>easy</em>.
+        I didn't realize then that small things already
+        <span class="clickable-moment" data-message="I should've paid attention to the little things. They were everything.">mattered so much</span>.
+      </p>
+      <p>
+        The world felt warmer. Lighter. Like someone had turned on a light I didn't know was off.
+      </p>
+
+      <div class="photo-frame">
+        <img src="firstpictgt.jpg" alt="Our first picture together" />
+        <div class="photo-caption">our first picture together</div>
+      </div>
+
+      <p style="margin-top:1rem;">
+        This was us. Before things got complicated—just two people who
+        couldn't stop <span class="clickable-moment" data-message="You were trying to reach me… and I didn't even know it yet.">smiling</span>.
+      </p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- 2 ─ The Golden Days -->
+  <section class="story-section section--golden" id="sec-golden">
+    <div class="section-glow" style="bottom:-20%;right:-10%;"></div>
+    <div class="memory-fragment" style="top:18%;right:10%;animation-delay:-3s;">late night calls</div>
+    <div class="memory-fragment" style="bottom:22%;left:4%;animation-delay:-7s;">your laugh</div>
+
+    <div class="section-content reveal-children">
+      <h2>The Golden Days</h2>
+      <p>
+        We built a world between us. Made of
+        <span class="clickable-moment" data-message="I miss you here. In this exact moment. In every moment after.">late-night conversations</span>,
+        inside jokes, and the kind of silence that didn't need filling.
+      </p>
+
+      <div class="chat-container">
+        <div class="chat-bubble received">
+          are you still awake?
+          <span class="time">1:47 AM</span>
+        </div>
+        <div class="chat-bubble sent">
+          always, for you
+          <span class="time">1:47 AM</span>
+        </div>
+        <div class="chat-bubble received">
+          🩷
+          <span class="time">1:48 AM</span>
+        </div>
+      </div>
+
+      <div class="photo-frame">
+        <img src="firstpicromantically.jpg" alt="Our first romantic photo" />
+        <div class="photo-caption">the night the city felt like it was ours</div>
+      </div>
+
+      <p style="margin-top:1.5rem;">
+        City lights behind us, but all I could see was you. Everything about that night felt like it was written for us—like the universe finally got something
+        <span class="clickable-moment" data-message="I didn't know something could feel so effortless and so important at the same time.">right</span>.
+      </p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- 3 ─ Pink Flowers -->
+  <section class="story-section section--flowers" id="sec-flowers">
+    <div class="section-glow" style="top:-15%;left:50%;transform:translateX(-50%);"></div>
+    <div class="memory-fragment" style="top:20%;left:8%;animation-delay:-4s;">pink flowers</div>
+    <div class="memory-fragment" style="bottom:18%;right:6%;animation-delay:-8s;">your favorite color</div>
+
+    <div class="section-content reveal-children">
+      <h2>Pink, Like Your World</h2>
+      <p>
+        I wanted to give you something that matched how you made everything feel—soft, warm, and impossibly
+        <span class="clickable-moment" data-message="I picked every pink flower thinking of your smile. I hope you felt what I couldn't say out loud.">beautiful</span>.
+      </p>
+
+      <div class="photo-frame">
+        <img src="firstpinkflowerthatigavetoher.jpg" alt="The first pink flowers I gave her" />
+        <div class="photo-caption">the first pink flowers I gave you</div>
+      </div>
+
+      <p style="margin-top:1.5rem;">
+        You held them like they were the most precious thing. But the truth is—the most precious thing was
+        <span class="clickable-moment" data-message="Your smile that day is my favorite memory. I replay it when everything else feels heavy.">the way you smiled</span>
+        when you saw them.
+      </p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- 4 ─ Our Adventures -->
+  <section class="story-section section--adventures" id="sec-adventures">
+    <div class="section-glow" style="top:30%;right:-20%;"></div>
+    <div class="memory-fragment" style="top:15%;right:12%;animation-delay:-2s;">binondo date</div>
+    <div class="memory-fragment" style="bottom:20%;left:6%;animation-delay:-6s;">everywhere with you</div>
+
+    <div class="section-content reveal-children">
+      <h2>Our Little Adventures</h2>
+      <p>
+        It didn't have to be grand. A street, a store, a random mirror—anywhere became
+        <span class="clickable-moment" data-message="I didn't care where we went. As long as I was next to you, I was home.">somewhere</span>
+        when it was with you.
+      </p>
+
+      <div class="photo-duo">
+        <div class="photo-frame">
+          <img src="ourbinondodate.jpg" alt="Our Binondo date" />
+          <div class="photo-caption">our binondo date</div>
+        </div>
+        <div class="photo-frame">
+          <img src="justcute.jpg" alt="Just us being cute" />
+          <div class="photo-caption">just us</div>
+        </div>
+      </div>
+
+      <p>
+        We were chaotic and beautiful. Taking photos in random places, laughing at nothing,
+        kissing on busy streets like nobody else existed.
+      </p>
+
+      <div class="photo-duo" style="margin-top:1.5rem;">
+        <div class="photo-frame">
+          <img src="crazyus.jpg" alt="Our crazy mirror photo" />
+          <div class="photo-caption">the beautiful chaos</div>
+        </div>
+        <div class="photo-frame">
+          <img src="withthefam.jpg" alt="Together" />
+          <div class="photo-caption">us, always matching</div>
+        </div>
+      </div>
+
+      <p style="margin-top:1.5rem;">
+        Every moment felt like a
+        <span class="clickable-moment" data-message="I kept every photo. Every single one. Because each one holds a version of us I never want to forget.">memory</span>
+        I wanted to hold onto forever.
+      </p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- 5 ─ The Part I Failed At -->
+  <section class="story-section section--changes" id="sec-changes">
+    <div class="memory-fragment" style="top:28%;left:5%;animation-delay:-4s;">not enough</div>
+    <div class="memory-fragment" style="bottom:18%;right:7%;animation-delay:-10s;">too late</div>
+
+    <div class="section-content reveal-children">
+      <h2>The Part I Failed At</h2>
+      <p>
+        I understand now that love isn't about showing up when it's
+        <span class="clickable-moment" data-message="I only realized when it was already late.">convenient</span>.
+      </p>
+      <p>
+        It's about being present when it matters the most—and I didn't always do that.
+      </p>
+
+      <div class="chat-container">
+        <div class="chat-bubble sent">
+          hey, you okay? you've been quiet
+          <span class="time">8:12 PM</span>
+        </div>
+        <div class="chat-bubble received">
+          yeah just busy
+          <span class="time">10:43 PM</span>
+        </div>
+      </div>
+
+      <p>I didn't notice the distance growing because I was too close to see it.</p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- 6 ─ What I Understand Now -->
+  <section class="story-section section--missed" id="sec-missed">
+    <div class="memory-fragment" style="top:16%;right:14%;animation-delay:-1s;">you deserved more</div>
+    <div class="memory-fragment" style="bottom:25%;left:8%;animation-delay:-6s;">consistency</div>
+
+    <div class="section-content reveal-children">
+      <h2>What I Understand Now</h2>
+      <p>
+        I see why you felt
+        <span class="clickable-moment" data-message="You were trying to reach me… and I wasn't listening.">unheard</span>,
+        and why my words stopped feeling real.
+      </p>
+      <p>
+        I understand that consistency matters more than
+        <span class="clickable-moment" data-message="I should've paid attention. Not just when it was easy—but when it counted.">explanations</span>.
+      </p>
+
+      <div class="photo-frame memory">
+        <img src="firstpicromantically.jpg" alt="A fading memory" style="height:280px;object-fit:cover;" />
+        <div class="photo-caption">a moment I can't get back</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- 7 ─ What I Feel For You -->
+  <section class="story-section section--hurting" id="sec-hurting">
+    <div class="memory-fragment" style="top:10%;left:10%;animation-delay:-3s;">more than words</div>
+    <div class="memory-fragment" style="bottom:12%;right:4%;animation-delay:-8s;">actions</div>
+
+    <div class="section-content reveal-children">
+      <h2>What I Feel For You</h2>
+      <p>
+        I care about you more than I've been able to show
+        <span class="clickable-moment" data-message="I miss you here. In this exact moment. In every moment after.">properly</span>.
+      </p>
+      <p>
+        And I know that feeling alone isn't enough if it's not reflected in actions.
+      </p>
+
+      <div class="chat-container">
+        <div class="chat-bubble sent">
+          I miss how we used to be
+          <span class="time">3:14 AM</span>
+        </div>
+        <div class="chat-bubble received" style="opacity:.3;">
+          …
+          <span class="time">read</span>
+        </div>
+      </div>
+
+      <div class="photo-frame memory">
+        <img src="justcute.jpg" alt="Happy memory far away" style="height:240px;object-fit:cover;filter:blur(5px) brightness(.35) saturate(.2);" />
+        <div class="photo-caption">this feels so far away now</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- 8 ─ If I Could Go Back -->
+  <section class="story-section section--silence" id="sec-silence">
+    <div class="section-content reveal-children">
+      <h2 style="color:rgba(232,160,180,.2);">If I Could Go Back</h2>
+      <p style="color:rgba(255,255,255,.22);">
+        I would've listened
+        <span class="clickable-moment" data-message="I only realized when it was already late." style="color:rgba(232,160,180,.25);border-color:rgba(232,160,180,.1);">better</span>.
+      </p>
+      <p style="color:rgba(255,255,255,.17);">
+        I would've been more present instead of realizing things too late.
+      </p>
+      <p style="color:rgba(255,255,255,.12);">
+        I wouldn't have waited for you to knock. I would've
+        <span class="clickable-moment" data-message="I should've been the one to reach out. I should've been brave enough. That was on me." style="color:rgba(232,160,180,.18);border-color:rgba(232,160,180,.08);">opened the door</span>
+        myself.
+      </p>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- 9 ─ The Realization -->
+  <section class="story-section section--final" id="sec-final">
+    <div class="section-glow" style="top:50%;left:50%;transform:translate(-50%,-50%);opacity:.3;"></div>
+
+    <div class="section-content">
+      <div class="final-text" id="final-text">
+        <span class="line">I know I hurt you, and I understand why trust feels different now.</span>
+        <span class="line">I'm not here to force anything or rush your feelings.</span>
+        <span class="line" style="font-size:.8em; color:rgba(232,160,180,.3); margin-top:1rem;">
+          I just don't want to lose you without trying to do things right this time.
+        </span>
+      </div>
+      <p class="try-again-label" id="try-again-label" style="font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--pink-light); opacity:0; transform:translateY(20px); transition:all .6s ease; margin-top:3rem;">Can we try again?</p>
+      <div class="yes-no-container" id="yes-no-container" style="display:none; margin-top:1.5rem; gap:1.5rem; justify-content:center; align-items:center; position:relative;">
+        <button class="choice-btn visible" id="btn-yes" style="margin-top:0; opacity:1; transform:none;">Yes ♥</button>
+        <button class="choice-btn visible" id="btn-no" style="margin-top:0; opacity:1; transform:none; border-color:rgba(232,160,180,.15); color:rgba(232,160,180,.4); position:relative; transition: all .15s ease;">No</button>
+      </div>
+      <p class="heart-clue" style="margin-top:3rem; font-size:.55rem; letter-spacing:.25em; text-transform:uppercase; color:rgba(232,160,180,.10); text-align:center; opacity:0; transition: opacity 2s ease 6s;">something is hiding in the corner... look for the ♥</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════
+       SCRIPT
+  ═══════════════════════════════ -->
+  <script>
+    /* ── Landing ── */
+    const landing = document.getElementById('landing');
+    const bgMusic = document.getElementById('bg-music');
+
+    /* Heart particles */
+    const hearts = ['♥','♡','❤','🩷'];
+    for (let i = 0; i < 25; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart-particle';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random()*100 + '%';
+      h.style.fontSize = (8 + Math.random()*14) + 'px';
+      h.style.animationDuration = (7 + Math.random()*12) + 's';
+      h.style.animationDelay = -(Math.random()*14) + 's';
+      landing.appendChild(h);
+    }
+
+    landing.addEventListener('click', () => {
+      landing.classList.add('hidden');
+      document.documentElement.classList.add('started');
+
+      bgMusic.volume = 0;
+      bgMusic.play().then(() => {
+        let vol = 0;
+        const fadeIn = setInterval(() => {
+          vol += 0.008;
+          if (vol >= 0.4) { vol = 0.4; clearInterval(fadeIn); }
+          bgMusic.volume = vol;
+        }, 50);
+      }).catch(() => {});
+
+      document.getElementById('music-toggle').classList.add('active');
+      document.getElementById('song-info').classList.add('active');
+      document.getElementById('secret-heart').classList.add('active');
+    }, { once: true });
+
+    /* Falling petals in happy sections */
+    document.querySelectorAll('.section--beginning,.section--golden,.section--flowers,.section--adventures').forEach(sec => {
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = Math.random()*100 + '%';
+        p.style.animationDuration = (8 + Math.random()*10) + 's';
+        p.style.animationDelay = -(Math.random()*12) + 's';
+        sec.appendChild(p);
+      }
+    });
+
+    /* ── Music Toggle ── */
+    const musicBtn = document.getElementById('music-toggle');
+    let musicPlaying = true;
+    musicBtn.addEventListener('click', () => {
+      if (musicPlaying) { bgMusic.pause(); musicBtn.classList.add('paused'); }
+      else              { bgMusic.play();  musicBtn.classList.remove('paused'); }
+      musicPlaying = !musicPlaying;
+    });
+
+    /* ── Scroll Reveal ── */
+    const revEls = document.querySelectorAll('.reveal,.reveal-children,.final-text');
+    const revObs = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    revEls.forEach(el => revObs.observe(el));
+
+    /* ── Parallax fragments ── */
+    const frags = document.querySelectorAll('.memory-fragment');
+    let tick = false;
+    window.addEventListener('scroll', () => {
+      if (!tick) {
+        requestAnimationFrame(() => {
+          const sy = window.scrollY;
+          frags.forEach(f => { f.style.transform = `translateY(${sy*0.025}px)`; });
+          tick = false;
+        });
+        tick = true;
+      }
+    });
+
+    /* ── Progress ── */
+    const prog = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY, d = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (d > 0 ? (s/d)*100 : 0) + '%';
+    });
+
+    /* ── Hidden messages ── */
+    const hm = document.getElementById('hidden-msg');
+    const hmT = document.getElementById('hidden-msg-text');
+    document.querySelectorAll('.clickable-moment').forEach(el => {
+      el.addEventListener('click', () => { hmT.textContent = el.dataset.message; hm.classList.add('show'); });
+    });
+    hm.addEventListener('click', () => hm.classList.remove('show'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hm.classList.remove('show'); });
+
+    /* ── Final Section ── */
+    const finalText = document.getElementById('final-text');
+    const tryLabel  = document.getElementById('try-again-label');
+    const yesNoBox  = document.getElementById('yes-no-container');
+    const btnYes    = document.getElementById('btn-yes');
+    const btnNo     = document.getElementById('btn-no');
+    const endCh     = document.getElementById('ending-choices');
+
+    new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) {
+          finalText.classList.add('visible');
+          const clue = finalText.parentElement.querySelector('.heart-clue');
+          if (clue) clue.style.opacity = '1';
+          setTimeout(() => {
+            tryLabel.style.opacity = '1';
+            tryLabel.style.transform = 'translateY(0)';
+          }, 5200);
+          setTimeout(() => {
+            yesNoBox.style.display = 'flex';
+          }, 6000);
+        }
+      });
+    }, { threshold: 0.25 }).observe(finalText);
+
+    /* ── Dodging No Button ── */
+    btnNo.addEventListener('mouseenter', () => {
+      const parent = btnNo.closest('.yes-no-container') || btnNo.parentElement;
+      const rect = parent.getBoundingClientRect();
+      const maxX = rect.width / 2 - 40;
+      const maxY = 120;
+      const rx = (Math.random() - 0.5) * 2 * maxX;
+      const ry = (Math.random() - 0.5) * 2 * maxY;
+      btnNo.style.transform = `translate(${rx}px, ${ry}px)`;
+    });
+    btnNo.addEventListener('click', () => {
+      btnNo.textContent = 'nice try 😜';
+      setTimeout(() => { btnNo.textContent = 'No'; }, 1200);
+    });
+
+    btnYes.addEventListener('click', () => {
+      tryLabel.style.display = 'none';
+      yesNoBox.style.display = 'none';
+      endOv.className = 'show hopeful';
+      endTxt.innerHTML = `
+        <span class="eline">Some things are worth trying again.</span>
+        <span class="eline">This time, I'll show you—not just tell you.</span>
+        <span class="eline" style="font-size:.78em;color:rgba(232,160,180,.4);margin-top:1.5rem;">— and this time, I won't make you wait.</span>`;
+      endPhoto.src = 'firstpicromantically.jpg';
+      endPhoto.alt = 'Us';
+      endPhoto.style.display = 'block';
+      setTimeout(addEndingPlayBtn, 200);
+    });
+
+    /* ── Endings ── */
+    const endOv    = document.getElementById('ending-overlay');
+    const endTxt   = document.getElementById('ending-text');
+    const endPhoto = document.getElementById('ending-photo');
+
+    /* ── Secret Heart → Love Letter ── */
+    const secretHeart = document.getElementById('secret-heart');
+    const loveLetter  = document.getElementById('love-letter-overlay');
+    secretHeart.addEventListener('click', () => {
+      loveLetter.classList.add('show');
+    });
+    document.getElementById('letter-close').addEventListener('click', () => {
+      loveLetter.classList.remove('show');
+    });
+
+    /* ── Ending Audio (l,y.mp4) ── */
+    const endAudio = document.getElementById('ending-audio');
+
+    function addEndingPlayBtn() {
+      const existing = document.getElementById('ending-play-btn');
+      if (existing) return;
+      const btn = document.createElement('button');
+      btn.className = 'ending-play-btn';
+      btn.id = 'ending-play-btn';
+      btn.textContent = '▶  play my voice message';
+      btn.addEventListener('click', () => {
+        if (endAudio.paused) {
+          bgMusic.pause();
+          musicBtn.classList.add('paused');
+          musicPlaying = false;
+          endAudio.volume = 0;
+          endAudio.play().then(() => {
+            let v = 0;
+            const fi = setInterval(() => { v += 0.01; if(v>=0.5){v=0.5;clearInterval(fi);} endAudio.volume=v; }, 40);
+          }).catch(()=>{});
+          btn.textContent = '⏸  playing…';
+          btn.classList.add('playing');
+        } else {
+          endAudio.pause();
+          btn.textContent = '▶  play my voice message';
+          btn.classList.remove('playing');
+        }
+      });
+      endOv.insertBefore(btn, document.getElementById('restart-btn'));
+    }
+
+    // Hook into ending buttons to add play button
+    const origHopeful = document.getElementById('btn-hopeful');
+    const origFarewell = document.getElementById('btn-farewell');
+    if(origHopeful) origHopeful.addEventListener('click', () => setTimeout(addEndingPlayBtn, 200));
+    if(origFarewell) origFarewell.addEventListener('click', () => setTimeout(addEndingPlayBtn, 200));
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      endOv.className = '';
+      endTxt.innerHTML = '';
+      endPhoto.style.display = 'none';
+      endAudio.pause(); endAudio.currentTime = 0;
+      const epb = document.getElementById('ending-play-btn'); if(epb) epb.remove();
+      window.scrollTo({ top:0, behavior:'smooth' });
+      setTimeout(() => {
+        tryLabel.style.display = '';
+        yesNoBox.style.display = 'none';
+        btnNo.style.transform = '';
+        finalText.classList.remove('visible');
+      }, 800);
+    });
+  </script>
+</body>
+</html>
